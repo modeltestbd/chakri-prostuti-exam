@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>চাকরি প্রস্তুতি মডেল টেস্ট — ফ্রি এক্সাম</title>
+<meta name="description" content="প্রতিদিন ফ্রি মডেল টেস্ট দিন। বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞান MCQ এক্সাম, সাথে সাথে রেজাল্ট।">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f4f6f4;color:#1c2b1e}
+header{background:linear-gradient(135deg,#0b5d3b,#7a1220);color:#fff;padding:28px 16px;text-align:center}
+header h1{font-size:28px}
+header p{opacity:.9;margin-top:6px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.ad{background:#fff;border:2px dashed #bbb;color:#888;text-align:center;padding:22px;border-radius:12px;margin:16px 0;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+.sub{background:#e8f3ec;padding:20px 12px;font-size:19px;font-weight:700;color:#0b5d3b}
+.sub:active{background:#cfe8d8}
+.q{font-size:20px;font-weight:700;margin-bottom:14px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;background:#f7f7f7;border:2px solid #e2e2e2;padding:14px 16px;margin:10px 0;font-size:18px}
+.opt.sel{border-color:#0b5d3b;background:#e8f3ec}
+.opt.right{border-color:#0b5d3b;background:#c9ecd6}
+.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+.big{background:#0b5d3b;color:#fff;width:100%;padding:16px;font-size:19px;font-weight:700;margin-top:14px}
+.meta{display:flex;justify-content:space-between;color:#555;margin-bottom:10px;font-weight:600}
+.score{font-size:44px;font-weight:800;color:#0b5d3b;text-align:center}
+.hidden{display:none}
+footer{text-align:center;color:#777;padding:24px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>চাকরি প্রস্তুতি মডেল টেস্ট</h1>
+<p>প্রতিদিন ফ্রি এক্সাম দিন, সাথে সাথে রেজাল্ট দেখুন</p>
+</header>
+<div class="wrap">
+<div class="ad">বিজ্ঞাপন (AdSense বসবে এখানে)</div>
+
+<div id="home" class="card">
+<h2 style="margin-bottom:14px">বিষয় বেছে নিন</h2>
+<div class="subjects">
+<button class="sub" onclick="start('bangla')">বাংলা</button>
+<button class="sub" onclick="start('english')">English</button>
+<button class="sub" onclick="start('math')">গণিত</button>
+<button class="sub" onclick="start('gk')">সাধারণ জ্ঞান</button>
+</div>
+<p style="margin-top:14px;color:#555">প্রতিটি এক্সামে ১০টি প্রশ্ন, সময় ১০ মিনিট।</p>
+</div>
+
+<div id="exam" class="card hidden">
+<div class="meta"><span id="prog"></span><span id="timer"></span></div>
+<div class="q" id="qtext"></div>
+<div id="opts"></div>
+<button class="big" id="nextBtn" onclick="next()">পরের প্রশ্ন</button>
+</div>
+
+<div id="result" class="card hidden">
+<div class="score" id="score"></div>
+<p style="text-align:center;margin:10px 0" id="msg"></p>
+<div id="review"></div>
+<button class="big" onclick="location.reload()">আবার এক্সাম দিন</button>
+</div>
+
+<div class="ad">বিজ্ঞাপন (AdSense বসবে এখানে)</div>
+</div>
+<footer>© চাকরি প্রস্তুতি মডেল টেস্ট — প্রতিদিন নতুন মডেল টেস্ট পেতে আমাদের Facebook Page ফলো করুন</footer>
+
+<script>
+const BANK={
+bangla:[
+["‘অপরাজিত’ উপন্যাসের লেখক কে?",["রবীন্দ্রনাথ ঠাকুর","বিভূতিভূষণ বন্দ্যোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়"],1],
+["কোনটি তৎসম শব্দ?",["হাত","কাজ","চন্দ্র","গাঁ"],2],
+["‘সমাস’ শব্দের অর্থ কী?",["বিস্তার","সংক্ষেপ","বিচ্ছেদ","যোগ"],1],
+["বাংলা বর্ণমালায় মোট বর্ণ কয়টি?",["৪৯টি","৫০টি","৫১টি","৩৯টি"],1],
+["‘আমার সোনার বাংলা’ কোন ছন্দে রচিত?",["মাত্রাবৃত্ত","স্বরবৃত্ত","অক্ষরবৃত্ত","গদ্যছন্দ"],0],
+["কোনটি সঠিক বানান?",["মুমূর্ষু","মুমুর্ষু","মূমূর্ষু","মুমূর্ষূ"],0],
+["‘বিদ্রোহী’ কবিতা কোন কাব্যগ্রন্থের?",["সোনার তরী","অগ্নিবীণা","বিষের বাঁশি","সাম্যবাদী"],1],
+["উপসর্গ কোনটি?",["টা","খানা","প্র","গুলো"],2],
+["‘হাতে কলমে’ বাগধারার অর্থ কী?",["লিখে শেখা","ব্যবহারিকভাবে","কলম ধরা","পরীক্ষা"],1],
+["বাংলাদেশের জাতীয় কবি কে?",["রবীন্দ্রনাথ ঠাকুর","জসীমউদ্দীন","কাজী নজরুল ইসলাম","সুকান্ত ভট্টাচার্য"],2]],
+english:[
+["What is the plural of 'ox'?",["oxes","oxen","oxs","oxies"],1],
+["He ___ to school every day.",["go","goes","going","gone"],1],
+["Synonym of 'brave' is —",["coward","bold","weak","afraid"],1],
+["Which is correct?",["She don't like tea.","She doesn't likes tea.","She doesn't like tea.","She not like tea."],2],
+["Antonym of 'ancient' is —",["old","modern","past","antique"],1],
+["I have been reading ___ morning.",["from","since","for","at"],1],
+["Which word is a noun?",["quickly","beautiful","honesty","run"],2],
+["The passive of 'He wrote a letter' is —",["A letter was written by him.","A letter is written by him.","A letter wrote by him.","A letter has written by him."],0],
+["___ honest man is respected by all.",["A","An","The","No article"],1],
+["Comparative of 'good' is —",["gooder","more good","better","best"],2]],
+math:[
+["১৫% এর ২০০ = কত?",["২০","২৫","৩০","৩৫"],2],
+["একটি সংখ্যার ৩ গুণ ৪৫ হলে সংখ্যাটি কত?",["১২","১৫","১৮","২০"],1],
+["√১৪৪ = কত?",["১১","১২","১৩","১৪"],1],
+["২, ৫, ১০, ১৭, পরের সংখ্যা কত?",["২৪","২৫","২৬","২৭"],2],
+["এক ডজন ডিমের দাম ১৪৪ টাকা হলে ১টির দাম কত?",["১০ টাকা","১২ টাকা","১৪ টাকা","১৬ টাকা"],1],
+["০.৫ × ০.৫ = কত?",["০.২৫","০.৫","২.৫","০.০৫"],0],
+["ত্রিভুজের তিন কোণের সমষ্টি কত?",["৯০°","১২০°","১৮০°","৩৬০°"],2],
+["৫০ এর ২০% কত?",["৫","১০","১৫","২০"],1],
+["কোনটি মৌলিক সংখ্যা?",["২১","২৯","৩৩","৩৯"],1],
+["ঘণ্টায় ৬০ কিমি বেগে ৯০ কিমি যেতে কত সময় লাগবে?",["১ ঘণ্টা","১.৫ ঘণ্টা","২ ঘণ্টা","২.৫ ঘণ্টা"],1]],
+gk:[
+["বাংলাদেশের আয়তন সরকারি হিসেবে কত?",["১,৪৭,৫৭০ বর্গকিমি","১,৪৮,৪৬০ বর্গকিমি","১,৪৪,০০০ বর্গকিমি","১,৫০,০০০ বর্গকিমি"],0],
+["জাতীয় সংসদ ভবনের স্থপতি কে?",["ফজলুর রহমান খান","লুই কান","মাজহারুল ইসলাম","রবিউল হুসাইন"],1],
+["বাংলাদেশের প্রথম রাষ্ট্রপতি কে?",["তাজউদ্দীন আহমদ","শেখ মুজিবুর রহমান","জিয়াউর রহমান","আবু সাঈদ চৌধুরী"],1],
+["লাল গ্রহ কোনটি?",["শুক্র","মঙ্গল","বৃহস্পতি","শনি"],1],
+["মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?",["যকৃৎ","হৃৎপিণ্ড","ত্বক","মস্তিষ্ক"],2],
+["পানির রাসায়নিক সংকেত কোনটি?",["CO₂","H₂O","O₂","NaCl"],1],
+["বাংলাদেশের জাতীয় ফল কোনটি?",["আম","কাঁঠাল","লিচু","কলা"],1],
+["সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?",["শুক্র","পৃথিবী","বুধ","মঙ্গল"],2],
+["বাংলাদেশ কবে স্বাধীনতা লাভ করে?",["২৬ মার্চ ১৯৭১","১৬ ডিসেম্বর ১৯৭১","২১ ফেব্রুয়ারি ১৯৫২","১৪ আগস্ট ১৯৪৭"],1],
+["কম্পিউটারের মস্তিষ্ক বলা হয় কোনটিকে?",["RAM","CPU","Hard Disk","Monitor"],1]]
+};
+let qs=[],i=0,answers=[],sel=-1,timeLeft=600,timerId=null;
+function start(sub){
+  qs=BANK[sub];i=0;answers=[];timeLeft=600;
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  timerId=setInterval(()=>{timeLeft--;drawTimer();if(timeLeft<=0)finish();},1000);
+  drawTimer();show();
+}
+function drawTimer(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  document.getElementById('timer').textContent='সময়: '+m+':'+String(s).padStart(2,'0');
+}
+function show(){
+  sel=-1;
+  document.getElementById('prog').textContent='প্রশ্ন '+(i+1)+' / '+qs.length;
+  document.getElementById('qtext').textContent=qs[i][0];
+  const box=document.getElementById('opts');box.innerHTML='';
+  const letters=['ক','খ','গ','ঘ'];
+  qs[i][1].forEach((o,idx)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.textContent=letters[idx]+'. '+o;
+    b.onclick=()=>{sel=idx;document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};
+    box.appendChild(b);
+  });
+  document.getElementById('nextBtn').textContent=(i===qs.length-1)?'সাবমিট করুন':'পরের প্রশ্ন';
+}
+function next(){
+  answers.push(sel);
+  if(i<qs.length-1){i++;show();}else finish();
+}
+function finish(){
+  clearInterval(timerId);
+  while(answers.length<qs.length)answers.push(-1);
+  let score=0;const letters=['ক','খ','গ','ঘ'];let html='';
+  qs.forEach((q,idx)=>{
+    const ok=answers[idx]===q[2];if(ok)score++;
+    html+='<div style="border-top:1px solid #eee;padding:12px 0"><b>'+(idx+1)+'. '+q[0]+'</b><br>'+
+      '<span style="color:'+(ok?'#0b5d3b':'#c0392b')+'">আপনার উত্তর: '+(answers[idx]>=0?letters[answers[idx]]+'. '+q[1][answers[idx]]:'দেওয়া হয়নি')+'</span><br>'+
+      '<span style="color:#0b5d3b">সঠিক উত্তর: '+letters[q[2]]+'. '+q[1][q[2]]+'</span></div>';
+  });
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('score').textContent=score+' / '+qs.length;
+  document.getElementById('msg').textContent=score>=8?'অসাধারণ!':score>=5?'ভালো, আরো চেষ্টা করুন':'হাল ছাড়বেন না, প্রতিদিন প্র্যাকটিস করুন';
+  document.getElementById('review').innerHTML=html;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
