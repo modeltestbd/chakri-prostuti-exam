@@ -74,10 +74,10 @@ const NAMES={bangla:'বাংলা',english:'English',math:'গণিত',gk:'
 function start(sub){curSub=sub;
   document.getElementById('home').classList.add('hidden');
   const t=document.getElementById('tests');t.classList.remove('hidden');
-  t.innerHTML='<h2 style="text-align:center;color:#0b5d3b">'+NAMES[sub]+'</h2>'+BANK[sub].map((x,i)=>'<button class="subj" onclick="pickTest('+i+')">📝 মডেল টেস্ট '+(i+1)+'<small>২০টি প্রশ্ন · ২০ মিনিট</small></button>').join('')+'<button class="btn" style="background:#7a1220" onclick="location.reload()">← ফিরে যান</button>';
+  t.innerHTML='<h2 style="text-align:center;color:#0b5d3b">'+NAMES[sub]+'</h2>'+BANK[sub].map((x,i)=>'<button class="subj" onclick="pickTest('+i+')">📝 মডেল টেস্ট '+(i+1)+'<small>২০টি প্রশ্ন · ১০ মিনিট</small></button>').join('')+'<button class="btn" style="background:#7a1220" onclick="location.reload()">← ফিরে যান</button>';
 }
 function pickTest(n){
-  qs=BANK[curSub][n];i=0;answers=[];timeLeft=1200;
+  qs=BANK[curSub][n];i=0;answers=[];timeLeft=600;
   document.getElementById('tests').classList.add('hidden');
   document.getElementById('exam').classList.remove('hidden');
   timerId=setInterval(()=>{timeLeft--;drawTimer();if(timeLeft<=0)finish();},1000);
